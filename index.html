@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pseudocódigo para Imagem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .code-container {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            max-width: 800px;
+            width: 100%;
+        }
+        .code-header {
+            background-color: #3b82f6; /* Azul */
+            color: white;
+            padding: 1rem;
+            border-top-left-radius: 0.5rem;
+            border-top-right-radius: 0.5rem;
+            font-weight: 700;
+            text-align: center;
+            font-size: 1.125rem; /* 18px */
+        }
+        .code-content {
+            padding: 1.5rem;
+            overflow-x: auto;
+        }
+        pre {
+            background-color: #f9fafb;
+            padding: 1rem;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            color: #1f2937;
+            white-space: pre-wrap; /* Quebra de linha */
+        }
+    </style>
+</head>
+<body>
+    <div class="code-container">
+        <div class="code-header">
+            Pseudocódigo - Disciplina Algoritmos e Pensamento Computacional - Joao Hugo Rodrigues Pereira - Cruzeiro do Sul
+        </div>
+        <div class="code-content">
+            <pre>
+Algoritmo "Analise_Cesta_Basica"
+
+// O algoritmo simula a análise de variação de preço de 3 produtos da cesta básica.
+
+Var
+    // Variáveis para o Produto 1: Arroz (Aumento Abusivo)
+    nome1: caractere
+    preco_anterior1: real
+    preco_atual1: real
+    variacao1: real
+    situacao1: caractere
+
+    // Variáveis para o Produto 2: Feijão (Estável)
+    nome2: caractere
+    preco_anterior2: real
+    preco_atual2: real
+    variacao2: real
+    situacao2: caractere
+
+    // Variáveis para o Produto 3: Óleo de Soja (Queda)
+    nome3: caractere
+    preco_anterior3: real
+    preco_atual3: real
+    variacao3: real
+    situacao3: caractere
+    
+Inicio
+    // --- Dados de Entrada (Valores Exemplo para Teste) ---
+    nome1 <- "Arroz"
+    preco_anterior1 <- 20.00
+    preco_atual1 <- 22.50 // Aumento de 12.5% (ABUSIVO)
+
+    nome2 <- "Feijão"
+    preco_anterior2 <- 8.00
+    preco_atual2 <- 8.00 // Estável (0%)
+
+    nome3 <- "Óleo de Soja"
+    preco_anterior3 <- 6.50
+    preco_atual3 <- 6.00 // Queda (-7.69%)
+
+    // --- Cálculo e Classificação do Produto 1 ---
+    variacao1 <- ((preco_atual1 - preco_anterior1) / preco_anterior1) * 100
+    se variacao1 > 10 entao
+        situacao1 <- "AUMENTO ABUSIVO"
+    senao se variacao1 > 0 entao
+        situacao1 <- "AUMENTO"
+    senao se variacao1 < 0 entao
+        situacao1 <- "QUEDA"
+    senao
+        situacao1 <- "ESTÁVEL"
+    fimse
+
+    // --- Cálculo e Classificação do Produto 2 ---
+    variacao2 <- ((preco_atual2 - preco_anterior2) / preco_anterior2) * 100
+    se variacao2 > 10 entao
+        situacao2 <- "AUMENTO ABUSIVO"
+    senao se variacao2 > 0 entao
+        situacao2 <- "AUMENTO"
+    senao se variacao2 < 0 entao
+        situacao2 <- "QUEDA"
+    senao
+        situacao2 <- "ESTÁVEL"
+    fimse
+
+    // --- Cálculo e Classificação do Produto 3 ---
+    variacao3 <- ((preco_atual3 - preco_anterior3) / preco_anterior3) * 100
+    se variacao3 > 10 entao
+        situacao3 <- "AUMENTO ABUSIVO"
+    senao se variacao3 > 0 entao
+        situacao3 <- "AUMENTO"
+    senao se variacao3 < 0 entao
+        situacao3 <- "QUEDA"
+    senao
+        situacao3 <- "ESTÁVEL"
+    fimse
+
+    // --- Resumo Final ---
+    escreval("=========================================")
+    escreval("       RESUMO DE VARIAÇÃO DE PREÇOS      ")
+    escreval("=========================================")
+
+    escreval("Produto:", nome1)
+    escreval("  Preço Anterior: R$", preco_anterior1:4:2)
+    escreval("  Preço Atual: R$", preco_atual1:4:2)
+    escreval("  Variação: ", variacao1:4:2, "%")
+    escreval("  Situação: ", situacao1)
+    escreval("-----------------------------------------")
+
+    escreval("Produto:", nome2)
+    escreval("  Preço Anterior: R$", preco_anterior2:4:2)
+    escreval("  Preço Atual: R$", preco_atual2:4:2)
+    escreval("  Variação: ", variacao2:4:2, "%")
+    escreval("  Situação: ", situacao2)
+    escreval("-----------------------------------------")
+    
+    escreval("Produto:", nome3)
+    escreval("  Preço Anterior: R$", preco_anterior3:4:2)
+    escreval("  Preço Atual: R$", preco_atual3:4:2)
+    escreval("  Variação: ", variacao3:4:2, "%")
+    escreval("  Situação: ", situacao3)
+    escreval("=========================================")
+    
+FimAlgoritmo</pre>
+        </div>
+    </div>
+</body>
+</html>
